@@ -1,0 +1,163 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyCards - изучение</title>
+    <link rel="icon" href="{% static 'flashcards/1.png' %}">
+    <link rel="stylesheet" href="{% static 'flashcards/style.css' %}">
+</head>
+<body class="learn-page">
+
+<div class="cont">
+    <div class="header">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <img src="{% static 'flashcards/1.png' %}" alt="Логотип" style="height: 40px;">
+            <h1 style="margin: 0;">StudyCards</h1>
+        </div>
+        <ul class="nav-left">
+            <li><a href="{% url 'index' %}">Главная</a></li>
+            <li><a href="{% url 'choose_lang' %}">Языки</a></li>
+        </ul>
+        <div class="user-area">
+            {% if user.is_authenticated %}
+                <span class="username">{{ user.username }}</span>
+                <a href="{% url 'logout' %}" class="btn-logout">
+                     Выйти
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}">Войти</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <main>
+        <div class="control-buttons" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+                <a href="{% url 'choose_lang' %}" class="btn-secondary">← Другие языки</a>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                <a href="{% url 'add_card' lang_id %}" class="btn-primary">Добавить карточку</a>
+                <a href="{% url 'my_words' lang_id %}" class="btn-secondary">Мои слова</a>
+                <a href="{% url 'all_words' lang_id %}" class="btn-secondary">Все слова</a>
+            </div>
+            <div>
+                <a href="{% url 'test' lang_id %}" class="btn-primary">Пройти тест</a>
+            </div>
+        </div>
+
+        {% if cards %}
+        <div class="flashcard-container">
+            <div class="flashcard">
+                <div class="word-display" id="word">{{ cards.0.word }} <span id="difficultMark" style="color: red; font-weight: bold;"></span></div>
+                <div class="trans-display" id="trans" style="display: none;">{{ cards.0.trans }}</div>
+                <div class="btn-group">
+                    <button onclick="markDifficult()" id="difficultBtn" class="btn-difficult" style="background: none; border: none; padding: 13px 13px; cursor: pointer;">* Сложное слово</button>
+                    <button onclick="showTrans()" class="btn-primary" >Показать перевод</button>
+                    <button onclick="nextCard()" class="btn-success"  >→ Следующее слово</button>
+                </div>
+            </div>
+            <div class="card-counter" id="counter">Карточка 1 из {{ cards|length }}</div>
+        </div>
+
+        {{ cards_json|json_script:"cards-data" }}
+        
+        <script>
+            let cardsData = JSON.parse(document.getElementById('cards-data').textContent);
+            let cards = cardsData;
+            let cardIds = [
+                {% for c in cards %}
+                {{ c.id }},
+                {% endfor %}
+            ];
+            let cardDifficult = [
+                {% for c in cards %}
+                {{ c.is_difficult|lower }},
+                {% endfor %}
+            ];
+            let i = 0;
+            let studiedSent = false;
+            
+            function updateDifficultButton() {
+                let btn = document.getElementById('difficultBtn');
+                let mark = document.getElementById('difficultMark');
+                if (cardDifficult[i]) {
+                    btn.innerHTML = '* Убрать пометку';
+                    btn.style.backgroundColor = '#ffb3a7';
+                    mark.innerHTML = ' *';
+                } else {
+                    btn.innerHTML = '* Сложное слово';
+                    btn.style.backgroundColor = '';
+                    mark.innerHTML = '';
+                }
+            }
+            
+            function markDifficult() {
+                if (cardIds[i]) {
+                    fetch(`/mark-difficult/${cardIds[i]}/`, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': '{{ csrf_token }}',
+                        },
+                    }).then(() => {
+                        cardDifficult[i] = !cardDifficult[i];
+                        updateDifficultButton();
+                    });
+                }
+            }
+            
+            function showTrans() {
+                document.getElementById('trans').style.display = 'block';
+                if (!studiedSent && cardIds[i]) {
+                    fetch(`/learn/card-studied/${cardIds[i]}/`, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': '{{ csrf_token }}',
+                        },
+                    });
+                    studiedSent = true;
+                }
+            }
+            
+            function nextCard() {
+                i++;
+                studiedSent = false;
+                if (i < cards.length) {
+                    document.getElementById('word').innerHTML = cards[i].word;
+                    document.getElementById('trans').innerHTML = cards[i].trans;
+                    document.getElementById('trans').style.display = 'none';
+                    document.getElementById('counter').innerHTML = 'Карточка ' + (i+1) + ' из ' + cards.length;
+                    updateDifficultButton();
+                } else {
+                    document.querySelector('.flashcard-container').innerHTML = `
+                        <div class="completion-message">
+                            <h2>Все слова повторены!</h2>
+                            <p>Вы изучили ${cards.length} слов</p>
+                            <a href="{% url 'choose_lang' %}" class="btn-primary">Выбрать другой язык</a>
+                        </div>
+                    `;
+                }
+            }
+            
+            updateDifficultButton();
+        </script>
+        {% else %}
+        <div class="completion-message">
+            <h2>Нет карточек</h2>
+            <p>У вас пока нет карточек для этого языка</p>
+            <a href="{% url 'add_card' lang_id %}" class="btn-primary">Создать первую карточку</a>
+        </div>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>StudyCards - учи слова легко</p>
+        <p>По вопросам: studycards@mail.ru</p>
+        <p>© 2026 StudyCards</p>
+    </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyCards - вход</title>
+    <link rel="icon" href="{% static 'flashcards/1.png' %}">
+    <link rel="stylesheet" href="{% static 'flashcards/style.css' %}">
+</head>
+<body class="login-page">
+
+<div class="cont">
+    <div class="header">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <img src="{% static 'flashcards/1.png' %}" alt="Логотип" style="height: 40px;">
+            <h1 style="margin: 0;">StudyCards</h1>
+        </div>
+        <ul class="nav-left">
+            <li><a href="{% url 'index' %}">Главная</a></li>
+            <li><a href="{% url 'choose_lang' %}">Языки</a></li>
+        </ul>
+        <div class="user-area">
+            {% if user.is_authenticated %}
+                <span class="username">{{ user.username }}</span>
+                <a href="{% url 'logout' %}" class="btn-logout">
+                    Выйти
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}">Войти</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <main>
+        <div class="form-container">
+            <div class="form-card">
+                <div class="form-header">
+                    <h2>Вход</h2>
+                    <p>Войдите в свой аккаунт</p>
+                </div>
+                <div class="form-body">
+                    <form method="post">
+                        {% csrf_token %}
+                
+                        <div class="form-group">
+                            <label>Логин</label>
+                            <input type="text" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Пароль</label>
+                            <input type="password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Войти</button>
+                    </form>
+                    {% if error %}
+                    <div class="error">{{ error }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-footer" style="display: flex; flex-direction: column; gap: 10px; text-align: center; margin-top: 20px;">
+                    <div><a href="{% url 'password_reset' %}">Забыли пароль?</a></div>
+                    <div>Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>StudyCards - учи слова легко</p>
+        <p>По вопросам: studycards@mail.ru</p>
+        <p>© 2026 StudyCards</p>
+    </footer>
+</div>
+
+</body>
+</html>

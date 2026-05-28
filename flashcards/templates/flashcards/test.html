@@ -1,0 +1,120 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyCards - тест</title>
+    <link rel="icon" href="{% static 'flashcards/1.png' %}">
+    <link rel="stylesheet" href="{% static 'flashcards/style.css' %}">
+</head>
+<body class="test-page">
+
+<div class="cont">
+    <div class="header">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <img src="{% static 'flashcards/1.png' %}" alt="Логотип" style="height: 40px;">
+            <h1 style="margin: 0;">StudyCards</h1>
+        </div>
+        <ul class="nav-left">
+            <li><a href="{% url 'index' %}">Главная</a></li>
+            <li><a href="{% url 'choose_lang' %}">Языки</a></li>
+        </ul>
+        <div class="user-area">
+            {% if user.is_authenticated %}
+                <span class="username">{{ user.username }}</span>
+                <a href="{% url 'logout' %}" class="btn-logout">
+                    Выйти
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}">Войти</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <main>
+        <div class="hero-section small-hero">
+            <h1>Тест на знание слов</h1>
+            <p>Проверь свои знания</p>
+        </div>
+
+        {% if cards %}
+        <div class="test-container">
+            <div class="test-card">
+                <div class="test-word" id="word"></div>
+                <input type="text" id="answer" class="test-input" placeholder="Введи перевод">
+                <div class="btn-group">
+                    <button onclick="check()" class="btn-primary">Проверить</button>
+                    <button onclick="next()" class="btn-success">→ Следующее слово</button>
+                </div>
+                <div class="result" id="result"></div>
+            </div>
+            <div class="test-counter" id="counter"></div>
+        </div>
+
+        {{ cards_json|json_script:"cards-data" }}
+        
+        <script>
+            let words = JSON.parse(document.getElementById('cards-data').textContent);
+            let i = 0;
+            let score = 0;
+            
+            function show() {
+                document.getElementById('word').innerHTML = words[i].word;
+                document.getElementById('answer').value = '';
+                document.getElementById('result').innerHTML = '';
+                document.getElementById('counter').innerHTML = 'Вопрос ' + (i+1) + ' из ' + words.length;
+            }
+            
+            function check() {
+                let ans = document.getElementById('answer').value;
+                let correct = words[i].trans;
+                if (ans.toLowerCase().trim() === correct.toLowerCase().trim()) {
+                    document.getElementById('result').innerHTML = '<span class="result-success">Правильно</span>';
+                    score++;
+                } else {
+                    document.getElementById('result').innerHTML = '<span class="result-error">Неправильно... Правильно: ' + correct + '</span>';
+                }
+            }
+            
+            function next() {
+                i++;
+                if (i < words.length) {
+                    show();
+                } else {
+                    let percent = Math.round(score/words.length*100);
+                    document.querySelector('.test-container').innerHTML = `
+                        <div class="completion-message" style="padding: 40px; max-width: 600px; margin: 0 auto;">
+                            <p style="font-size: 18px;">Правильных ответов: ${score} из ${words.length}</p>
+                            <p class="result-percent" style="font-size: 32px;">${percent}% правильных</p>
+                            <div class="btn-group" style="margin-top: 5px;">
+                                <a href="{% url 'test' lang_id %}" class="btn-primary" style="background-color: #28a745;"> Пройти заново</a>
+                                <a href="{% url 'learn' lang_id %}" class="btn-secondary">Продолжить учить</a>
+                                <a href="{% url 'choose_lang' %}" class="btn-success">Выбрать другой язык</a>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            
+            show();
+        </script>
+        {% else %}
+        <div class="completion-message">
+            <h2>Нет карточек</h2>
+            <p>У вас пока нет карточек для теста</p>
+            <a href="{% url 'add_card' lang_id %}" class="btn-primary">Создать карточку</a>
+        </div>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>StudyCards - учи слова легко</p>
+        <p>По вопросам: studycards@mail.ru</p>
+        <p>© 2026 StudyCards</p>
+    </footer>
+</div>
+
+</body>
+</html>

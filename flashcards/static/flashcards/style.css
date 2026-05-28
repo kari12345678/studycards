@@ -1,0 +1,1014 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+
+
+
+body {
+    background-color: #f0f2f5;
+}
+
+.cont {
+    display: grid;
+    grid-template-areas:
+        'header header header'
+        'main main main'
+        'footer footer footer';
+    min-height: 100vh;
+    grid-template-rows: auto 1fr auto;
+}
+
+.header {
+    grid-area: header;
+    background-color: #ffb3a7;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.header h1 {
+    font-size: 36px;
+    margin: 0;
+    color: #4a2a2a;
+}
+
+/* Левое меню (Главная, Языки) */
+.nav-left {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-left li a {
+    text-decoration: none;
+    color: #4a2a2a;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 5px 10px;
+}
+
+.nav-left li a:hover {
+    text-decoration: underline;
+}
+
+/* Правая часть (имя пользователя + кнопка выхода) */
+.user-area {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.username {
+    font-weight: bold;
+    font-size: 18px;
+    color: #4a2a2a;
+}
+
+.btn-logout {
+    background-color: transparent;
+    color: #cc7b6e;
+    
+    border-radius: 0;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-logout:hover {
+    background-color: #cc7b6e;
+    color: white;
+}
+
+/* Ссылки для неавторизованных пользователей */
+.user-area > a {
+    color: #4a2a2a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.user-area > a:hover {
+    text-decoration: underline;
+}
+
+/* ===== КОНЕЦ НОВОЙ ШАПКИ ===== */
+
+.hero-section {
+    color: black;
+    justify-content: center;
+}
+
+.hero-section h1 {
+    font-size: 35px;
+    padding-top: 10px;
+    margin: 25px;
+}
+
+.hero-section p {
+    font-size: 20px;
+    text-align: center;
+    margin: 25px;
+}
+
+.hero-buttons {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    text-decoration: none;
+    margin: 5px;
+    border-radius: 0;
+}
+
+.btn-primary:hover {
+    background-color: #e0e0e0;
+}
+
+.btn-outline {
+    background-color: #ffb3a7;
+    color: black;
+    border: 2px solid #ffb3a7;
+    border-radius: 0;
+}
+
+.section-title {
+    text-align: center;
+    margin: 10px 0 10px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    color: #333;
+    padding: 5px;
+}
+
+.section-title p {
+    color: #666;
+    font-size: 18px;
+}
+
+.langs-grid {
+    display: grid;
+    grid-template-columns: 280px 280px 280px;
+    gap: 25px;
+    justify-content: center;
+    margin-top: 0;
+}
+
+main {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 15px 20px 40px 20px;
+}
+
+main > * {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.large-grid {
+    grid-template-columns: 280px 280px 280px;
+    justify-content: center;
+}
+
+.lang-card {
+    background-color: white;
+    border: 2px solid #ddd;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.lang-card h3 {
+    color: black;
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.lang-card p {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.card-stats {
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.btn-small {
+    display: inline-block;
+    background-color: #ffb3a7;
+    color: black;
+    padding: 8px 20px;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 0;
+}
+
+.btn-small:hover {
+    background-color: #2c5583;
+}
+
+.control-buttons {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.control-buttons a {
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
+    margin: 5px;
+    border-radius: 0;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    border-radius: 0;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+.flashcard-container {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.flashcard {
+    background-color: white;
+    border: 2px solid #ddd;
+    padding: 50px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.word-display {
+    font-size: 48px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.trans-display {
+    font-size: 36px;
+    color: black;
+    margin: 20px 0;
+    display: none;
+}
+
+.btn-group {
+    text-align: center;
+    margin-top: 30px;
+}
+
+
+
+/* Кнопки теста (оставляем как есть - с фоном) */
+.btn-primary {
+    background-color: #ffb3a7;
+    color: black;
+    border: none;
+    border-radius: 0;
+    padding: 12px 25px;
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #ffb3a7;
+    opacity: 0.9;
+}
+
+.btn-success {
+    background-color: #28a745;
+    color: black;
+    border: none;
+    border-radius: 0;
+    padding: 12px 25px;
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+}
+
+.card-counter {
+    text-align: center;
+    color: #666;
+    font-size: 16px;
+}
+
+.test-container {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+    
+}
+
+.test-card {
+    background-color: white;
+    border: 2px solid #ddd;
+    padding: 25px 20px;
+    margin-bottom: 20px;
+}
+
+.test-word {
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #ffb3a7;
+    font-weight: bold;
+}
+
+.test-input {
+    width: 95%;
+    padding: 10px;
+    font-size: 18px;
+    border: 2px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.test-input:focus {
+    outline: none;
+    border-color: #ffb3a7;
+}
+
+.result {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.result-success {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.result-error {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.test-counter {
+    text-align: center;
+    color: #666;
+    font-size: 17px;
+}
+
+/* ===== УЛУЧШЕННЫЙ БЛОК ЗАВЕРШЕНИЯ ТЕСТА ===== */
+.completion-message {
+    background-color: white;
+    border: 2px solid #ddd;
+    padding: 40px;
+    text-align: center;
+    max-width: 550px;
+    width: 90%;
+    margin: 5px auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.completion-message h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.completion-message p {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.result-percent {
+    font-size: 36px;
+    font-weight: bold;
+    color: #28a745;
+    margin: 15px 0;
+}
+
+/* Кнопки в блоке завершения (только эти три: Пройти заново, Продолжить учить, Выбрать другой язык) */
+/* === ПРИНУДИТЕЛЬНОЕ РАСПОЛОЖЕНИЕ КНОПОК В БЛОКЕ ЗАВЕРШЕНИЯ ТЕСТА === */
+
+
+
+
+.completion-message .btn-primary,
+.completion-message .btn-secondary,
+.completion-message .btn-success {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 10px 20px;
+    font-size: 16px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #cc7b6e !important;
+    border-radius: 0;
+    transition: all 0.2s ease;
+}
+
+.completion-message .btn-primary:hover,
+.completion-message .btn-secondary:hover,
+.completion-message .btn-success:hover {
+    text-decoration: underline;
+    background-color: transparent !important;
+    transform: none;
+}
+
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.form-card {
+    background-color: white;
+    border: 2px solid #ddd;
+    width: 100%;
+}
+
+.form-header {
+    background-color: #ffb3a7;
+    color: black;
+    text-align: center;
+    padding: 25px;
+}
+
+.form-header h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.form-header p {
+    font-size: 20px;
+}
+
+.form-body {
+    padding: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    font-size: 16px;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: #ffb3a7;
+    color: black;
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 0;
+}
+
+.btn-submit:hover {
+    background-color: #ffb3a7;
+}
+
+.form-footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 2px solid #ddd;
+    color: #666;
+}
+
+.form-footer a {
+    color: #cc7b6e;
+    text-decoration: none;
+}
+
+.form-footer a:hover {
+    text-decoration: underline;
+}
+
+.error {
+    color: red;
+    text-align: center;
+    margin-top: 15px;
+}
+
+footer {
+    grid-area: footer;
+    background-color: #ffb3a7;
+    color: black;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 900px) {
+    .langs-grid {
+        grid-template-columns: 280px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-section h1 {
+        font-size: 32px;
+    }
+    .hero-section p {
+        font-size: 16px;
+    }
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+    .nav-left {
+        justify-content: center;
+    }
+    .user-area {
+        align-items: center;
+    }
+    .flashcard {
+        padding: 30px;
+    }
+    .word-display {
+        font-size: 32px;
+    }
+    .form-card {
+        width: 95%;
+    }
+    .completion-message {
+        padding: 25px;
+        width: 95%;
+    }
+    .completion-message h2 {
+        font-size: 22px;
+    }
+    .result-percent {
+        font-size: 28px;
+    }
+    .completion-message .btn-group {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+.small-hero {
+    padding: 10px 40px;
+    margin-bottom: 10px;
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.small-hero h1 {
+    font-size: 32px;
+}
+
+.small-hero p {
+    font-size: 18px;
+}
+
+.words-list {
+    max-width: 800px;
+    margin: 30px auto;
+    width: 100%;
+}
+
+.word-item {
+    background: white;
+    border: 2px solid #ddd;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+}
+
+.word-info {
+    display: flex;
+    gap: 20px;
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+
+.word-word {
+    font-size: 24px;
+    font-weight: bold;
+    color: red;
+}
+
+.word-trans {
+    font-size: 20px;
+    color: #666;
+}
+
+.word-example {
+    margin-top: 10px;
+    color: #888;
+    font-style: italic;
+}
+
+/* ===== СТИЛИ ДЛЯ ПРОГРЕССА ИЗУЧЕНИЯ ===== */
+.progress-container {
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    height: 12px;
+    width: 100%;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background-color: #28a745;
+    width: 0%;
+    height: 12px;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-size: 14px;
+    font-weight: bold;
+    color: #28a745;
+    margin-top: 5px;
+}
+
+/* ===== КАТЕГОРИИ (выпадающий список) ===== */
+select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: white;
+    cursor: pointer;
+}
+
+select:focus {
+    outline: none;
+    border-color: #cc7b6e;
+}
+
+
+.category-filter {
+    width: auto;
+    min-width: 150px;
+    padding: 8px 12px;
+}
+.form-container .btn-submit {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: auto;
+    padding: 8px 25px;
+    margin-top: 15px;
+}
+
+#category-filter {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    display: block !important;
+}
+
+/* Страница сброса пароля — карточка до хедера и футера, без рамки */
+.password-reset-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.password-reset-page .cont {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+}
+
+.password-reset-page main {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding: 0 !important;
+
+    min-height: auto !important;
+    
+}
+
+.password-reset-page .form-container {
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 550px !important;
+}
+
+.password-reset-page .form-card {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.password-reset-page footer {
+    margin-top: 0 !important;
+}
+
+.password-reset-page .form-body {
+    padding-top: 40px !important;
+    padding-bottom: 200px !important;
+}
+
+/* Страница входа — карточка до хедера и футера */
+.login-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.login-page .cont {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+}
+
+.login-page main {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    min-height: auto !important;
+}
+
+.login-page .form-container {
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 550px !important;
+}
+
+.login-page .form-card {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.login-page footer {
+    margin-top: 0 !important;
+    
+}
+.login-page .form-body {
+    padding-top: 40px !important;
+    padding-bottom: 64px !important;
+}
+
+/* Страница регистрации — карточка до хедера и футера */
+.register-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.register-page .cont {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+}
+
+.register-page main {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    min-height: auto !important;
+}
+
+.register-page .form-container {
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 550px !important;
+}
+
+.register-page .form-card {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.register-page .form-body {
+    padding-top: 40px !important;
+    padding-bottom: 46px !important;
+}
+
+.register-page footer {
+    margin-top: 0 !important;
+}
+
+/* Для страницы изучения — компактные отступы */
+.learn-page main {
+    justify-content: flex-start !important;
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+}
+
+/* Для страницы теста — компактные отступы */
+.test-page main {
+    justify-content: flex-start !important;
+    padding-top: 0px !important;
+    padding-bottom:0px !important;
+}
+/* Страница добавления карточки — как карточка регистрации */
+.add-card-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.add-card-page .cont {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+}
+
+.add-card-page main {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    min-height: auto !important;
+}
+
+.add-card-page .form-container {
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 550px !important;
+}
+
+.add-card-page .form-card {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.add-card-page .form-body {
+    padding-top: 24px !important;
+    padding-bottom: 26px !important;
+}
+
+.add-card-page footer {
+    margin-top: 0 !important;
+}
+
+/* Страница нового пароля — как карточка регистрации */
+.password-reset-confirm-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.password-reset-confirm-page .cont {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+}
+
+.password-reset-confirm-page main {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    min-height: auto !important;
+}
+
+.password-reset-confirm-page .form-container {
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 550px !important;
+}
+
+.password-reset-confirm-page .form-card {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.password-reset-confirm-page .form-body {
+    padding-top: 110px !important;
+    padding-bottom: 100px !important;
+}
+
+.password-reset-confirm-page footer {
+    margin-top: 0 !important;
+}
+
+
+/* Страница подтверждения смены пароля — как карточка регистрации */
+.password-reset-complete-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.password-reset-complete-page .cont {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+}
+
+.password-reset-complete-page main {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding: 0 !important;
+}
+
+.password-reset-complete-page .completion-message {
+    max-width: 550px;
+    width: 100%;
+    margin: 0 auto;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.password-reset-complete-page footer {
+    margin-top: 0 !important;
+}
+
+/* Страница "Письмо отправлено" — как карточка регистрации */
+.password-reset-done-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.password-reset-done-page .cont {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+}
+
+.password-reset-done-page main {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding: 0 !important;
+}
+
+.password-reset-done-page .completion-message {
+    max-width: 550px;
+    width: 100%;
+    margin: 0 auto;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.password-reset-done-page footer {
+    margin-top: 0 !important;
+}

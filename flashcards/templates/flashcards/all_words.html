@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyCards - все слова</title>
+    <link rel="icon" href="{% static 'flashcards/1.png' %}">
+    <link rel="stylesheet" href="{% static 'flashcards/style.css' %}">
+</head>
+<body>
+
+<div class="cont">
+    <div class="header">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <img src="{% static 'flashcards/1.png' %}" alt="Логотип" style="height: 40px;">
+            <h1 style="margin: 0;">StudyCards</h1>
+        </div>
+        <ul class="nav-left">
+            <li><a href="{% url 'index' %}">Главная</a></li>
+            <li><a href="{% url 'choose_lang' %}">Языки</a></li>
+        </ul>
+        <div class="user-area">
+            {% if user.is_authenticated %}
+                <span class="username">{{ user.username }}</span>
+                <a href="{% url 'logout' %}" class="btn-logout">
+                    Выйти
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}">Войти</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <main>
+        <div class="control-buttons">
+            <a href="{% url 'learn' lang_id %}" class="btn-secondary">← Назад к учебе</a>
+            <a href="{% url 'add_card' lang_id %}" class="btn-primary">Добавить карточку</a>
+            <a href="{% url 'export_words' lang_id %}" class="btn-secondary" style="margin-left: 10px;">Скачать все слова</a>
+        </div>
+
+        <div class="section-title">
+            <h2>Все слова</h2>
+        </div>
+
+        <div style="display: flex; gap: 10px; align-items: center; max-width: 450px; margin: 0 auto 20px 0; margin-left: 345px; margin-bottom: 2px;">
+            <select id="category-filter" style="flex: 1; padding: 10px; border-radius: 0; border: 2px solid #ddd; background-color: white; cursor: pointer;">
+                <option value="all">Все категории</option>
+                {% for cat in categories %}
+                    <option value="{{ cat.id }}">{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+            <button id="export-category-btn" class="btn-secondary" style="padding: 11px 20px; white-space: nowrap; border:none;">Скачать категорию</button>
+        </div>
+
+        <div class="words-list" id="words-list">
+            {% for card in cards %}
+            <div class="word-item" data-category="{{ card.category.id|default:'' }}">
+                <div class="word-info">
+                    <span class="word-word">{{ card.word }}</span>
+                    {% if card.is_difficult %}
+                        <span style="color: red; font-weight: bold; margin-left: 5px;">*</span>
+                    {% endif %}
+                    <span class="word-trans">→ {{ card.trans }}</span>
+                </div>
+                {% if card.example %}
+                <div class="word-example">{{ card.example }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer>
+        <p>StudyCards - учи слова легко</p>
+        <p>По вопросам: studycards@mail.ru</p>
+        <p>© 2026 StudyCards</p>
+    </footer>
+</div>
+
+<script>
+    document.getElementById('category-filter').addEventListener('change', function() {
+        let selected = this.value;
+        let items = document.querySelectorAll('.word-item');
+        items.forEach(function(item) {
+            let cat = item.getAttribute('data-category');
+            if (selected === 'all' || cat === selected) {
+                item.style.display = '';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+
+    document.getElementById('export-category-btn').addEventListener('click', function() {
+        let selected = document.getElementById('category-filter').value;
+        if (selected && selected !== 'all') {
+            window.location.href = `/export/{{ lang_id }}/${selected}/`;
+        } else {
+            alert('Выберите категорию для экспорта');
+        }
+    });
+</script>
+
+</body>
+</html>

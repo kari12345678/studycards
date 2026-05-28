@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyCards - языки</title>
+    <link rel="icon" href="{% static 'flashcards/1.png' %}">
+    <link rel="stylesheet" href="{% static 'flashcards/style.css' %}">
+</head>
+<body>
+
+<div class="cont">
+    <div class="header">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <img src="{% static 'flashcards/1.png' %}" alt="Логотип" style="height: 40px;">
+            <h1 style="margin: 0;">StudyCards</h1>
+        </div>
+        <ul class="nav-left">
+            <li><a href="{% url 'index' %}">Главная</a></li>
+            <li><a href="{% url 'choose_lang' %}">Языки</a></li>
+        </ul>
+        <div class="user-area">
+            {% if user.is_authenticated %}
+                <span class="username">{{ user.username }}</span>
+                <a href="{% url 'logout' %}" class="btn-logout">
+                    Выйти
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}">Войти</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <main>
+        <div class="hero-section small-hero" style="margin-top: 2px;">
+            <h1>Выбери язык для изучения</h1>
+            <p>Начни учить новые слова прямо сейчас</p>
+        </div>
+
+        <div class="langs-grid large-grid">
+            {% for lang in langs %}
+            <div class="lang-card">
+                <h3>
+                    {% if lang.name == 'Английский' %}
+                        <img src="{% static 'flashcards/3.png' %}" alt="GB" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 10px;">
+                    {% elif lang.name == 'Испанский' %}
+                        <img src="{% static 'flashcards/2.png' %}" alt="ES" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 10px;">
+                    {% else %}
+                        <img src="{% static 'flashcards/4.png' %}" alt="FR" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 10px;">
+                    {% endif %}
+                    {{ lang.name }}
+                </h3>
+                <p>{{ lang.code|upper }}</p>
+                <p class="card-stats">{{ lang.word_count }} слов</p>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" style="width: {{ lang.progress }}%;"></div>
+                </div>
+                <p style="font-size: 14px; margin: 5px 0;">Изучено: {{ lang.progress }}%</p>
+                
+                <a href="{% url 'learn' lang.id %}" class="btn-small">Начать учить</a>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer>
+        <p>StudyCards - учи слова легко</p>
+        <p>По вопросам: studycards@mail.ru</p>
+        <p>© 2026 StudyCards</p>
+    </footer>
+</div>
+
+</body>
+</html>
